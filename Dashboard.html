@@ -12,11 +12,11 @@
             <div class="logo-icon"></div>
         </div>
         
-        <div class="nav-icon active">
+        <a href="Dashboard.html" class="nav-icon active">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
-        </div>
+        </a>
         
         <div class="nav-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -24,11 +24,11 @@
             </svg>
         </div>
         
-        <div class="nav-icon">
+        <a href="ProductManagement.html" class="nav-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
             </svg>
-        </div>
+        </a>
         
         <div class="nav-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -36,17 +36,17 @@
             </svg>
         </div>
         
-        <div class="nav-icon">
+        <a href="DataTables.html" class="nav-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
             </svg>
-        </div>
-        
-        <div class="nav-icon">
+        </a>
+
+        <a href="Notifications.html" class="nav-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
             </svg>
-        </div>
+        </a>
         
         <div class="nav-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -86,7 +86,6 @@
                     </div>
                 </div>
                 <div class="card-value">₱45,230</div>
-                <div class="card-change">+12%</div>
             </div>
 
             <div class="card">
@@ -99,18 +98,22 @@
                     </div>
                 </div>
                 <div class="card-value">85%</div>
-                <div class="card-subtitle">Stock Level</div>
             </div>
 
-            <div class="quick-actions">
-                <div class="quick-actions-title">Quick Actions</div>
-                <button class="action-btn" onclick="recordNewSale()">Record New Sale</button>
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Quick Actions</span>
+                </div>
+                <div class="card-value">
+                </div>
             </div>
         </div>
 
         <div class="content-section">
-            <div>
-                <h2 class="section-title">Top Products</h2>
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Top Products</span>
+                </div>
                 
                 <div class="product-item">
                     <div class="product-icon" style="background: linear-gradient(135deg, #A855F7 0%, #9333EA 100%); color: white;">🌾</div>
@@ -137,8 +140,10 @@
                 </div>
             </div>
 
-            <div>
-                <h2 class="section-title">Recent Transactions</h2>
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Recent Transactions</span>
+                </div>
                 
                 <div class="transaction-item">
                     <div class="transaction-info">
@@ -167,6 +172,6 @@
         </div>
     </div>
 
-    <script type="module" src="js/DashboardApp.js"></script>
+    <script type="module" src="modules/DashboardApp.js"></script>
 </body>
 </html>
