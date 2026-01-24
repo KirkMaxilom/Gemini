@@ -3,28 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Archived Notifications</title>
+    <title>Archive Log</title>
     <link rel="stylesheet" href="DBRDstyle.css">
-    <link rel="stylesheet" href="Notifications.css"> <!-- Reusing styles -->
-    <script src="https://kit.fontawesome.com/25c871887e.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="ArchiveLog.css">
 </head>
 <body>
-    <div class="sidebar">
-        <!-- Sidebar will be copied from another page -->
-    </div>
-    <div class="main-content">
-        <div id="archive-container" class="content">
-            <div id="notifications-header">
-                <h1>Archived Notifications</h1>
+    <div class="flex h-screen bg-gray-50">
+        <!-- Sidebar -->
+        <div class="w-16 bg-white border-r border-gray-200 flex flex-col items-center py-6 space-y-8">
+            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-6 h-6 text-white"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
             </div>
-            <!-- Archived notifications will be rendered here -->
+            
+            <nav class="flex-1 flex flex-col items-center space-y-6">
+                <a href="Dashboard.html" class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                </a>
+                <a href="#" class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </a>
+                <a href="ProductManagement.html" class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                </a>
+                <a href="#" class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </a>
+                <a href="DataTables.html" class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                </a>
+                <a href="Notifications.html" class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors relative">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    <span id="unread-count-bubble" class="unread-bubble">0</span>
+                </a>
+                <a href="Archive.html" class="w-10 h-10 flex items-center justify-center text-indigo-600 bg-indigo-50 rounded-lg">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                </a>
+            </nav>
+
+            <div class="flex flex-col items-center space-y-6">
+                <a href="#" class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0 3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </a>
+                <a href="#" class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <div class="max-w-7xl mx-auto p-8">
+                <!-- Header -->
+                <div class="flex items-start justify-between mb-8">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">Archive Log</h1>
+                        <p class="text-gray-600">View and restore deleted items from the system</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-lg text-sm font-medium">
+                            Admin Access
+                        </span>
+                        <span class="text-sm text-gray-500">Last updated: <span id="last-updated">Just now</span></span>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex items-center space-x-8 mb-6 border-b border-gray-200">
+                    <button id="tab-notifications" class="pb-3 px-1 flex items-center space-x-2 font-medium transition-colors relative text-indigo-600">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                        <span>Deleted Notifications</span>
+                        <span id="notification-count" class="ml-2 px-2 py-0.5 bg-gray-200 text-gray-700 text-xs rounded-full">0</span>
+                        <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600"></div>
+                    </button>
+                    <!-- "Deleted Files" tab will be a stub for now -->
+                    <button id="tab-files" class="pb-3 px-1 flex items-center space-x-2 font-medium transition-colors relative text-gray-600 hover:text-gray-900">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span>Deleted Files</span>
+                        <span id="file-count" class="ml-2 px-2 py-0.5 bg-gray-200 text-gray-700 text-xs rounded-full">0</span>
+                    </button>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="flex items-center justify-between mb-6">
+                    <div class="relative flex-1 max-w-md">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <input
+                            type="text"
+                            id="search-input"
+                            placeholder="Search by title or type..."
+                            class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        />
+                    </div>
+                    <div class="flex items-center space-x-3 ml-4">
+                        <button class="px-4 py-2.5 border border-gray-200 rounded-lg flex items-center space-x-2 text-gray-700 hover:bg-gray-50 transition-colors">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <span class="font-medium">Date Range</span>
+                        </button>
+                        <button class="px-4 py-2.5 border border-gray-200 rounded-lg flex items-center space-x-2 text-gray-700 hover:bg-gray-50 transition-colors">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                            <span class="font-medium">Filter Type</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Item Details</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Type</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Deleted By</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Deleted Date</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="archive-table-body">
+                                <!-- Archived items will be injected here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-state" class="empty-state" style="display: none;">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="empty-state-icon w-16 h-16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                        <p class="text-gray-500 text-lg">No archived items found</p>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                        <p class="text-sm text-gray-600">
+                            Showing <span id="pagination-start">0</span> to <span id="pagination-end">0</span> of <span id="pagination-total">0</span> results
+                        </p>
+                        <div class="flex items-center space-x-2">
+                            <button id="prev-page-btn" class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" disabled>
+                                Previous
+                            </button>
+                            <button id="next-page-btn" class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" disabled>
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Toast -->
+        <div id="success-toast" class="fixed bottom-6 right-6 bg-gray-900 text-white px-6 py-4 rounded-xl shadow-lg flex items-start space-x-3 max-w-md animate-slide-up" style="display: none;">
+            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <div>
+                <p class="font-semibold">Item Restored Successfully</p>
+                <p class="text-sm text-gray-300 mt-1">The item has been moved back to active status</p>
+            </div>
         </div>
     </div>
-    <script type="module">
-        import ArchiveApp from './modules/ArchiveApp.js';
-        document.addEventListener('DOMContentLoaded', () => {
-            new ArchiveApp();
-        });
-    </script>
+
+    <script type="module" src="modules/ArchiveLogApp.js"></script>
 </body>
 </html>

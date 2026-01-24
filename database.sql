@@ -127,5 +127,29 @@ CREATE TABLE account_payable (
     FOREIGN KEY (supplier_id) REFERENCES suppliers(supplier_id)
 );
 
+-- 11. Notifications Table
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    type ENUM('info', 'success', 'warning', 'error') NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    message TEXT,
+    is_read TINYINT(1) DEFAULT 0,
+    is_deleted TINYINT(1) DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Add some dummy data for testing
+INSERT INTO `users` (`username`, `password`, `first_name`, `last_name`, `phone`, `role`, `status`) VALUES
+('admin', 'adminpass', 'John', 'Doe', '1234567890', 'admin', 'active'),
+('cashier', 'cashierpass', 'Jane', 'Smith', '0987654321', 'cashier', 'active'),
+('inventory', 'invpass', 'Peter', 'Jones', '1122334455', 'inv_staff', 'active');
+
+INSERT INTO `notifications` (`id`, `type`, `title`, `message`, `is_read`, `is_deleted`, `created_at`) VALUES
+(1, 'info', 'SMS sent to Juan Dela Cruz', 'Payment reminder sent successfully', 0, 0, '2024-07-29 10:00:00'),
+(2, 'success', 'Sale Recorded', 'Jasmine Rice - 25kg sold for ₱1,250', 0, 0, '2024-07-29 08:00:00'),
+(3, 'warning', 'Low Stock Alert', 'Dinorado Rice stock is running low (45kg remaining)', 1, 0, '2024-07-28 14:30:00'),
+(4, 'success', 'Payment Received', 'Payment of ₱3,000 received from Maria Santos', 1, 0, '2024-07-27 11:00:00'),
+(5, 'info', 'System Update', 'New features added to inventory management', 1, 0, '2024-07-26 09:00:00');
+
+
 -- Re-enable foreign key checks
 SET FOREIGN_KEY_CHECKS = 1;

@@ -1,9 +1,42 @@
 <?php
 header('Content-Type: application/json');
+include_once '../db_connect.php'; // Adjust path if necessary
 
-include '../db_connect.php';
+$response = array('success' => false, 'data' => [], 'error' => '');
 
-// Function to calculate "time ago" string
+try {
+    $stmt = $conn->prepare("SELECT id, type, title, message, is_read, created_at FROM notifications WHERE is_deleted = 0 ORDER BY created_at DESC");
+    if (!$stmt) {
+        throw new Exception("Prepare failed: " . $conn->error);
+    }
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    $notifications = [];
+    while ($row = $result->fetch_assoc()) {
+        $row['is_read'] = (bool)$row['is_read']; // Convert tinyint to boolean
+        $row['time_ago'] = time_ago($row['created_at']); // Calculate time ago
+
+        // Ensure type is in lowercase for CSS class consistency
+        $row['type'] = strtolower($row['type']);
+
+        $notifications[] = $row;
+    }
+
+    $response['success'] = true;
+    $response['data'] = $notifications;
+
+    $stmt->close();
+} catch (Exception $e) {
+    $response['error'] = $e->getMessage();
+    http_response_code(500);
+}
+
+$conn->close();
+echo json_encode($response);
+
+
+// Helper function to calculate time ago
 function time_ago($datetime, $full = false) {
     $now = new DateTime;
     $ago = new DateTime($datetime);
@@ -33,30 +66,4 @@ function time_ago($datetime, $full = false) {
     return $string ? implode(', ', $string) . ' ago' : 'just now';
 }
 
-
-$response = [
-    'success' => false,
-    'data' => [],
-    'error' => null
-];
-
-$sql = "SELECT id, type, title, message, is_read, created_at FROM notifications WHERE is_deleted = 0 ORDER BY created_at DESC";
-$result = $conn->query($sql);
-
-if ($result) {
-    $notifications = [];
-    while ($row = $result->fetch_assoc()) {
-        $row['is_read'] = (bool)$row['is_read'];
-        $row['time_ago'] = time_ago($row['created_at']);
-        $notifications[] = $row;
-    }
-    $response['success'] = true;
-    $response['data'] = $notifications;
-} else {
-    $response['error'] = "Error fetching notifications: " . $conn->error;
-}
-
-$conn->close();
-
-echo json_encode($response);
 ?>

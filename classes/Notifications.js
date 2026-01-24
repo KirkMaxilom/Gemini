@@ -175,6 +175,37 @@ export class Notifications {
         }
     }
 
+    async markAllAsRead() {
+        // Optimistic UI update
+        this.allNotifications.forEach(n => {
+            if (!n.is_deleted) { // Only mark as read if not deleted
+                n.is_read = true;
+            }
+        });
+        this.render();
+
+        try {
+            const response = await fetch('api/mark_all_read.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (!result.success) {
+                throw new Error(result.error || 'API request failed');
+            }
+        } catch (error) {
+            console.error('Failed to mark all notifications as read:', error);
+            // Revert UI on failure (re-fetch to get correct state)
+            this.fetchNotifications(); 
+            alert('Failed to mark all notifications as read. Please try again.');
+        }
+    }
+
     getIcon(type) {
         switch (type) {
             case 'success':

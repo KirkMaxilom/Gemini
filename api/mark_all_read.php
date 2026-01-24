@@ -1,28 +1,27 @@
 <?php
 header('Content-Type: application/json');
+include_once '../db_connect.php'; // Adjust path if necessary
 
-include '../db_connect.php';
+$response = array('success' => false, 'error' => '');
 
-$response = [
-    'success' => false,
-    'error' => null
-];
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $sql = "UPDATE notifications SET is_read = 1 WHERE is_read = 0";
-
-    if ($conn->query($sql) === TRUE) {
-        $response['success'] = true;
-        // The 'affected_rows' property can tell you how many rows were changed.
-        $response['affected_rows'] = $conn->affected_rows;
-    } else {
-        $response['error'] = "Error updating records: " . $conn->error;
+try {
+    $stmt = $conn->prepare("UPDATE notifications SET is_read = 1 WHERE is_deleted = 0");
+    if (!$stmt) {
+        throw new Exception("Prepare failed: " . $conn->error);
     }
-} else {
-    $response['error'] = "Invalid request method. Only POST is accepted.";
+    
+    if ($stmt->execute()) {
+        $response['success'] = true;
+    } else {
+        throw new Exception("Execute failed: " . $stmt->error);
+    }
+
+    $stmt->close();
+} catch (Exception $e) {
+    $response['error'] = $e->getMessage();
+    http_response_code(500);
 }
 
 $conn->close();
-
 echo json_encode($response);
 ?>

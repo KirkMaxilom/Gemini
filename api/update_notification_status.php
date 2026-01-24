@@ -1,41 +1,44 @@
 <?php
 header('Content-Type: application/json');
+include_once '../db_connect.php'; // Adjust path if necessary
 
-include '../db_connect.php';
+$response = array('success' => false, 'error' => '');
 
-$response = [
-    'success' => false,
-    'error' => null
-];
+// Get the POST data
+$input = json_decode(file_get_contents('php://input'), true);
+$id = $input['id'] ?? null;
+$is_read = $input['is_read'] ?? null;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $data = json_decode(file_get_contents('php://input'), true);
-    
-    if (isset($data['id']) && isset($data['is_read'])) {
-        $id = (int)$data['id'];
-        $is_read = (int)(bool)$data['is_read']; // Sanitize to 0 or 1
+if ($id === null || $is_read === null) {
+    $response['error'] = 'Invalid input. Notification ID and read status are required.';
+    echo json_encode($response);
+    exit();
+}
 
-        $stmt = $conn->prepare("UPDATE notifications SET is_read = ? WHERE id = ?");
-        $stmt->bind_param("ii", $is_read, $id);
-
-        if ($stmt->execute()) {
-            if ($stmt->affected_rows > 0) {
-                $response['success'] = true;
-            } else {
-                $response['error'] = "No notification found with the given ID or status was already the same.";
-            }
-        } else {
-            $response['error'] = "Statement failed: " . $stmt->error;
-        }
-        $stmt->close();
-    } else {
-        $response['error'] = "Missing 'id' or 'is_read' in request.";
+try {
+    $stmt = $conn->prepare("UPDATE notifications SET is_read = ? WHERE id = ?");
+    if (!$stmt) {
+        throw new Exception("Prepare failed: " . $conn->error);
     }
-} else {
-    $response['error'] = "Invalid request method. Only POST is accepted.";
+    // Bind parameters: 'i' for integer, 'i' for integer (is_read is TINYINT(1) so it's treated as an int)
+    $stmt->bind_param("ii", $is_read, $id);
+    
+    if ($stmt->execute()) {
+        if ($stmt->affected_rows > 0) {
+            $response['success'] = true;
+        } else {
+            $response['error'] = 'Notification not found or status already set.';
+        }
+    } else {
+        throw new Exception("Execute failed: " . $stmt->error);
+    }
+
+    $stmt->close();
+} catch (Exception $e) {
+    $response['error'] = $e->getMessage();
+    http_response_code(500);
 }
 
 $conn->close();
-
 echo json_encode($response);
 ?>
